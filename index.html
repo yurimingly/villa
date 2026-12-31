@@ -433,6 +433,7 @@
     to { opacity: 1; transform: none; }
   }
   .lh-panel > h2 { margin: 4px 4px 12px; }
+  .lh-more + .lh-more { margin-top: 10px; }
 
   /* 사진 크게 보기 */
   .lightbox {
@@ -504,18 +505,6 @@
     </ul>
   </section>
 
-  <h2>개발 구역 안내</h2>
-
-  <figure class="photo">
-    <button type="button" class="zoom" aria-label="오류동역 남측구역 안내 지도 크게 보기">
-      <img src="img/5.jpg" width="1080" height="1377" alt="오류동역 남측구역 — 도심공공복합, 후보지선정 26.10.01, 공급계획 858세대" loading="lazy">
-    </button>
-    <figcaption>
-      <span class="name">오류동역 남측구역</span>
-      <span class="desc strong">도심공공복합 · 후보지선정 (26.10.01) · 공급 계획 858세대</span>
-    </figcaption>
-  </figure>
-
   <h2>사진</h2>
 
   <figure class="photo">
@@ -548,6 +537,26 @@
     </button>
     <figcaption><span class="name">화장실 · 복도</span></figcaption>
   </figure>
+
+  <div class="lh-more">
+    <button type="button" class="lh-toggle" id="dev-toggle" aria-expanded="false" aria-controls="dev-panel">
+      <span class="lh-toggle-text"><span class="lh-when-closed">📍 개발 구역 안내 보기</span><span class="lh-when-open">📍 개발 구역 안내 접기</span></span>
+      <span class="lh-toggle-icon" aria-hidden="true">▾</span>
+    </button>
+    <div class="lh-panel" id="dev-panel" hidden>
+      <h2>개발 구역 안내</h2>
+
+      <figure class="photo">
+        <button type="button" class="zoom" aria-label="오류동역 남측구역 안내 지도 크게 보기">
+          <img src="img/5.jpg" width="1080" height="1377" alt="오류동역 남측구역 — 도심공공복합, 후보지선정 26.10.01, 공급계획 858세대" loading="lazy">
+        </button>
+        <figcaption>
+          <span class="name">오류동역 남측구역</span>
+          <span class="desc strong">도심공공복합 · 후보지선정 (26.10.01) · 공급 계획 858세대</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
 
   <div class="lh-more">
     <button type="button" class="lh-toggle" id="lh-toggle" aria-expanded="false" aria-controls="lh-panel">
@@ -641,27 +650,31 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 (function () {
-  var toggle = document.getElementById('lh-toggle');
-  var panel = document.getElementById('lh-panel');
-  if (!toggle || !panel) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var scrollBehavior = reduce ? 'auto' : 'smooth';
-  function setOpen(open) {
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    panel.classList.remove('show');
-    if (open) {
-      panel.hidden = false;
-      void panel.offsetWidth;
-      panel.classList.add('show');
-      if (panel.scrollIntoView) panel.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
-    } else {
-      panel.hidden = true;
-      if (toggle.scrollIntoView) toggle.scrollIntoView({ behavior: scrollBehavior, block: 'nearest' });
+  function bind(toggleId, panelId) {
+    var toggle = document.getElementById(toggleId);
+    var panel = document.getElementById(panelId);
+    if (!toggle || !panel) return;
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.classList.remove('show');
+      if (open) {
+        panel.hidden = false;
+        void panel.offsetWidth;
+        panel.classList.add('show');
+        if (panel.scrollIntoView) panel.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+      } else {
+        panel.hidden = true;
+        if (toggle.scrollIntoView) toggle.scrollIntoView({ behavior: scrollBehavior, block: 'nearest' });
+      }
     }
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
   }
-  toggle.addEventListener('click', function () {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
+  bind('dev-toggle', 'dev-panel');
+  bind('lh-toggle', 'lh-panel');
 })();
 </script>
 </body>
