@@ -216,6 +216,95 @@
     letter-spacing: 0.01em;
   }
 
+  /* LH 공식 안내 */
+  h2 .date {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: 0;
+  }
+  .lh-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lh;
+    display: grid;
+    gap: 12px;
+  }
+  .lh-list li {
+    counter-increment: lh;
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    font-size: 16.5px;
+  }
+  .lh-list li::before {
+    content: counter(lh);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .lh-fact {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    border-radius: 12px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .lh-fact .k {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--accent-ink);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .lh-links {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .lh-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--accent-ink);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lh-link::after {
+    content: "↗";
+    flex: 0 0 auto;
+    font-weight: 800;
+  }
+  .lh-link:active {
+    transform: scale(0.98);
+    background: var(--accent-soft);
+  }
+  .lh-note {
+    margin: 12px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
   /* 사진 크게 보기 */
   .lightbox {
     position: fixed;
@@ -297,6 +386,28 @@
       <span class="desc strong">도심공공복합 · 후보지선정 (26.10.01) · 공급 계획 858세대</span>
     </figcaption>
   </figure>
+
+  <h2>LH 현물보상 지위승계 특약확인 공식 안내 <span class="date">(2026.12.14)</span></h2>
+
+  <section class="card" aria-label="LH 현물보상 지위승계 특약확인 안내 요약">
+    <ol class="lh-list">
+      <li><span>양수인은 <strong>개인(자연인)</strong>이어야 합니다. 법인은 무주택 요건을 충족할 수 없어 <strong>현금청산</strong> 대상입니다.</span></li>
+      <li><span>매매계약서에 <strong>현물보상 지위승계 특약</strong>을 반드시 기재해야 합니다. (LH 표준특약서 활용 가능)</span></li>
+      <li><span><strong>현물보상 기준 공고일 ~ 입주일</strong>까지 무주택 요건을 유지해야 합니다. (시행규칙 제11조의5 예외 별도)</span></li>
+      <li><span>LH 특약확인서는 <strong>지위승계 가능 여부 확인</strong>이며, 최종 현물보상 자격은 추후 <strong>재심사</strong>합니다.</span></li>
+      <li><span>확인 후 주택 취득 등 요건을 충족하지 못하면 <strong>현금청산 대상</strong>이 될 수 있습니다.</span></li>
+    </ol>
+    <div class="lh-fact">
+      <span class="k">오류동역 남측 지구</span>
+      후보지 선정일 <strong>2026.10.01</strong> · 지위승계기간 <strong>2026.10.01 ~ 사업계획 승인고시 후 6개월</strong> · 1회 거래 한정 · 접수처 <strong>법무법인(신세기) 1600-4690</strong> (예약 방문)
+    </div>
+    <div class="lh-links">
+      <a class="lh-link" href="https://lh.or.kr/board.es?act=view&amp;bid=0033&amp;list_no=732776&amp;mid=a10601010000&amp;nPage=&amp;tag=" target="_blank" rel="noopener">LH 공식 공지사항 바로가기 (2026.12.14)</a>
+      <a class="lh-link" href="https://lh.or.kr/boardDownload.es?bid=0033&amp;list_no=732776&amp;seq=4" target="_blank" rel="noopener">지위승계 특약확인 신청안내 PDF</a>
+      <a class="lh-link" href="https://www.lh.or.kr/boardDownload.es?bid=0033&amp;list_no=732776&amp;seq=3" target="_blank" rel="noopener">지위승계 관련 법령 PDF</a>
+    </div>
+    <p class="lh-note">LH 공식 공지(2026.12.14)를 정리한 안내이며, 최종 기준은 LH 공지사항과 첨부 PDF를 확인하세요.</p>
+  </section>
 
   <h2>사진</h2>
 
