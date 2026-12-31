@@ -644,6 +644,8 @@
   var toggle = document.getElementById('lh-toggle');
   var panel = document.getElementById('lh-panel');
   if (!toggle || !panel) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scrollBehavior = reduce ? 'auto' : 'smooth';
   function setOpen(open) {
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     panel.classList.remove('show');
@@ -651,8 +653,10 @@
       panel.hidden = false;
       void panel.offsetWidth;
       panel.classList.add('show');
+      if (panel.scrollIntoView) panel.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
     } else {
       panel.hidden = true;
+      if (toggle.scrollIntoView) toggle.scrollIntoView({ behavior: scrollBehavior, block: 'nearest' });
     }
   }
   toggle.addEventListener('click', function () {
