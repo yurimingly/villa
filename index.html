@@ -268,6 +268,90 @@
     font-size: 15px;
     font-weight: 800;
   }
+  .lh-h3 {
+    margin: 20px 0 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent-ink);
+    letter-spacing: -0.01em;
+  }
+  .lh-subnote {
+    margin: -4px 0 8px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .lh-stage {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .lh-stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .lh-step {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 8px;
+    padding: 2px 9px;
+  }
+  .lh-date {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent-ink);
+  }
+  .lh-stage-meta {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .lh-stage p:last-child {
+    margin: 8px 0 0;
+  }
+  .lh-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .lh-table tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .lh-table th, .lh-table td {
+    padding: 10px 0;
+    vertical-align: top;
+    text-align: left;
+  }
+  .lh-table th {
+    width: 35%;
+    padding-right: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .lh-table td strong {
+    display: block;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .lh-detail {
+    display: block;
+    margin-top: 2px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .lh-caution {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
   .lh-links {
     display: grid;
     gap: 8px;
@@ -401,6 +485,30 @@
       <span class="k">오류동역 남측 지구</span>
       후보지 선정일 <strong>2026.10.01</strong> · 지위승계기간 <strong>2026.10.01 ~ 사업계획 승인고시 후 6개월</strong> · 1회 거래 한정 · 접수처 <strong>법무법인(신세기) 1600-4690</strong> (예약 방문)
     </div>
+    <h3 class="lh-h3">현재 진행 단계</h3>
+    <div class="lh-stage">
+      <div class="lh-stage-head">
+        <span class="lh-step">후보지 선정</span>
+        <span class="lh-date">2026.10.01</span>
+      </div>
+      <p class="lh-stage-meta">2026.12.07 국토교통부 변경 공고 제2026-1609호</p>
+      <p>아직 <strong>예정지구 지정 · 본지구 지정 · 복합사업계획 승인고시</strong> 전 단계로, 지위승계 기간(<strong>2026.10.01 ~ 사업계획 승인고시 후 6개월</strong>) 내 매매 가능합니다.</p>
+    </div>
+    <h3 class="lh-h3">서울 선도지구 참고 소요 기간</h3>
+    <p class="lh-subnote">실제 사례 · LH 집계 기준, 변동 가능</p>
+    <table class="lh-table">
+      <tbody>
+        <tr>
+          <th scope="row">후보지 선정 →<br>복합사업계획 승인고시</th>
+          <td><strong>평균 약 3~4년</strong><span class="lh-detail">방학역·쌍문역 동측 2년 9개월, 증산4 3년 9개월<br>LH 집계: 지구지정 평균 15.3개월 + 이후 승인 24~32.6개월</span></td>
+        </tr>
+        <tr>
+          <th scope="row">후보지 선정 →<br>준공(입주)</th>
+          <td><strong>증산4 기준 약 12년+</strong><span class="lh-detail">2021.03 후보지 → 2033.08 준공 예정</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="lh-caution">사업 일정은 주민 동의율·서울시 심의 등 인허가 진행 상황에 따라 달라질 수 있습니다.</p>
     <div class="lh-links">
       <a class="lh-link" href="https://lh.or.kr/board.es?act=view&amp;bid=0033&amp;list_no=732776&amp;mid=a10601010000&amp;nPage=&amp;tag=" target="_blank" rel="noopener">LH 공식 공지사항 바로가기 (2026.12.14)</a>
       <a class="lh-link" href="https://lh.or.kr/boardDownload.es?bid=0033&amp;list_no=732776&amp;seq=4" target="_blank" rel="noopener">지위승계 특약확인 신청안내 PDF</a>
