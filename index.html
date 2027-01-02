@@ -389,6 +389,33 @@
     color: var(--ink-2);
   }
 
+  /* 개발 구역: 접수처 · 오픈채팅 */
+  .dev-links { display: grid; gap: 10px; margin: 14px 0 4px; }
+  .dev-links a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 20px;
+    color: #3b2a1a; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dev-links a:active { transform: scale(0.98); }
+  .dev-place { background: var(--card); border: 1.5px solid #d9d5cb; }
+  .dev-chat { background: #ffe45c; border: 1.5px solid #f2cf2e; }
+  .dev-emoji {
+    flex: 0 0 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 25px; background: #fff;
+  }
+  .dev-place .dev-emoji { background: #eef3f4; }
+  .dev-chat .dev-emoji { animation: dev-bob 1.8s ease-in-out infinite; }
+  .dev-txt { flex: 1 1 auto; min-width: 0; }
+  .dev-txt strong { display: block; font-size: 16.5px; line-height: 1.35; }
+  .dev-txt small { display: block; font-size: 14px; line-height: 1.45; }
+  .dev-go {
+    flex: 0 0 auto; padding: 6px 13px; border-radius: 99px;
+    font-size: 14px; font-weight: 700; background: #3b2a1a; color: #fff;
+  }
+  @keyframes dev-bob { 50% { transform: translateY(-4px) rotate(-6deg); } }
+  @media (prefers-reduced-motion: reduce) { .dev-chat .dev-emoji { animation: none; } }
+
   /* LH 안내 접기/펼치기 */
   .lh-more { margin: 26px 0 4px; }
   .lh-toggle {
@@ -563,13 +590,21 @@
         <figcaption>
           <span class="name">개봉2동 309~491 일대 [4구역]</span>
           <span class="desc strong">추진위원회 안내문 · 의향서 접수 2026.3.11~4.30 (마감)</span>
-          <span class="desc">당시 접수처: 은빛재가요양센터 (개봉로17나길 88, 1층)</span>
           <span class="desc">혜택 내용은 추진위 안내이며 확정 사항이 아닙니다.</span>
         </figcaption>
       </figure>
 
-      <div class="lh-links">
-        <a class="lh-link" href="https://open.kakao.com/o/gdAECTwh" target="_blank" rel="noopener">예전 4구역 추진방 (카카오톡 오픈채팅)</a>
+      <div class="dev-links">
+        <a class="dev-place" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%89%EB%A1%9C17%EB%82%98%EA%B8%B8%2088" target="_blank" rel="noopener">
+          <span class="dev-emoji" aria-hidden="true">🏠</span>
+          <span class="dev-txt"><strong>은빛재가요양센터</strong><small>서울 구로구 개봉로17나길 88, 1층</small><small>당시 의향서 접수처</small></span>
+          <span class="dev-go">지도</span>
+        </a>
+        <a class="dev-chat" href="https://open.kakao.com/o/gdAECTwh" target="_blank" rel="noopener">
+          <span class="dev-emoji" aria-hidden="true">🐥</span>
+          <span class="dev-txt"><strong>4구역 추진방 놀러가기</strong><small>예전 추진위 카카오톡 오픈채팅 💬</small></span>
+          <span class="dev-go">입장</span>
+        </a>
       </div>
     </div>
   </div>
