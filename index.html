@@ -500,10 +500,51 @@
     font-size: 22px;
     cursor: pointer;
   }
+  /* PC: 왼쪽 매물 정보 고정, 오른쪽 사진·안내 (폰 화면은 그대로) */
+  @media (min-width: 960px) {
+    main {
+      max-width: 1320px;
+      display: grid;
+      grid-template-columns: 400px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+      padding: 32px 32px 56px;
+    }
+    .hero { padding-top: 0; }
+    .hero h1 { font-size: 34px; }
+    .price { display: grid; grid-template-columns: auto 1fr; gap: 18px; }
+    .price .row, .price .row:first-child, .price .row:last-child { padding: 0; align-content: start; }
+    .price .row + .row { border-top: 0; border-left: 1px solid var(--line); padding-left: 18px; }
+    .price .amount { font-size: 30px; }
+    .actions {
+      position: static;
+      max-width: none;
+      margin: 0 0 14px;
+      padding: 0;
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-top: 0;
+    }
+    .btn { min-height: 62px; }
+    .btn.call small { font-size: 17px; font-weight: 700; opacity: 1; }
+    .media > h2 { margin-top: 0; }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .photos .photo { margin: 0; }
+    .photos .photo img { aspect-ratio: 1 / 1; object-fit: cover; }
+    .photos .photo img[src="img/4.jpg"] { object-position: 50% 57%; }
+    #dev-panel:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; align-items: start; }
+    #dev-panel > h2, #dev-panel > .dev-links { grid-column: 1 / -1; }
+    .dev-links { grid-template-columns: 1fr 1fr; margin-top: 0; }
+  }
+  @media (min-width: 960px) and (min-height: 950px) {
+    .info { position: sticky; top: 32px; }
+  }
 </style>
 </head>
 <body>
 <main>
+  <div class="info">
   <header class="hero">
     <h1>개봉동 311-30<br>삼익빌라 201호</h1>
     <p>11평 · 대지지분 9평 · 방2 거실1 화1 부엌1</p>
@@ -521,6 +562,11 @@
     </div>
   </section>
 
+  <nav class="actions" aria-label="바로가기">
+    <a class="btn map" href="https://naver.me/xsZeyfdk" target="_blank" rel="noopener">📍 지도 보기</a>
+    <a class="btn call" href="tel:01082499659">📞 전화 문의<small>010-8249-9659</small></a>
+  </nav>
+
   <section class="card" aria-label="매물 요약">
     <ul class="facts">
       <li><span class="k">면적</span><span><strong>11평</strong> · 대지지분 <strong>9평</strong></span></li>
@@ -532,7 +578,12 @@
     </ul>
   </section>
 
+  </div>
+
+  <div class="media">
   <h2>사진</h2>
+
+  <div class="photos">
 
   <figure class="photo">
     <button type="button" class="zoom" aria-label="주방 · 거실 사진 크게 보기">
@@ -564,6 +615,8 @@
     </button>
     <figcaption><span class="name">화장실 · 복도</span></figcaption>
   </figure>
+
+  </div>
 
   <div class="lh-more">
     <button type="button" class="lh-toggle" id="dev-toggle" aria-expanded="false" aria-controls="dev-panel">
@@ -658,13 +711,8 @@
       </section>
     </div>
   </div>
-
+  </div>
 </main>
-
-<nav class="actions" aria-label="바로가기">
-  <a class="btn map" href="https://naver.me/xsZeyfdk" target="_blank" rel="noopener">📍 지도 보기</a>
-  <a class="btn call" href="tel:01082499659">📞 전화 문의<small>010-8249-9659</small></a>
-</nav>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <button type="button" class="close" aria-label="닫기">✕</button>
