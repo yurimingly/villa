@@ -125,6 +125,23 @@
     padding: 3px 11px;
   }
 
+  /* 대지지분 평당가 비교 */
+  .landbox { grid-column: 1 / -1; padding: 12px 14px; border-radius: 12px; background: #fbf3ec; }
+  .land { display: block; margin: 0 0 8px; }
+  .land-price { display: block; font-size: 17px; }
+  .land-price strong { font-size: 23px; color: var(--accent-ink); letter-spacing: -0.02em; }
+  .land-tag {
+    display: inline-block; margin-top: 3px; padding: 4px 11px; border-radius: 8px;
+    background: #c8321f; color: #fff; font-size: 14.5px; font-weight: 700;
+  }
+  .land-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
+  .land-table th, .land-table td { padding: 5px 4px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  .land-table th { color: var(--ink-2); font-weight: 600; }
+  .land-table th:first-child, .land-table td:first-child { text-align: left; padding-left: 0; }
+  .land-table small { color: var(--ink-2); font-size: 12px; }
+  .land-table .me td { font-weight: 800; color: var(--accent-ink); border-bottom: 0; }
+  .land-note { display: block; margin-top: 4px; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
+
   h2 {
     font-size: 20px;
     letter-spacing: -0.01em;
@@ -516,6 +533,7 @@
     .price .row, .price .row:first-child, .price .row:last-child { padding: 0; align-content: start; }
     .price .row + .row { border-top: 0; border-left: 1px solid var(--line); padding-left: 18px; }
     .price .amount { font-size: 30px; }
+    .price .note { font-size: 15px; white-space: nowrap; padding: 2px 8px; }
     .actions {
       position: static;
       max-width: none;
@@ -569,7 +587,13 @@
 
   <section class="card" aria-label="매물 요약">
     <ul class="facts">
-      <li><span class="k">면적</span><span><strong>11평</strong> · 대지지분 <strong>9평</strong></span></li>
+      <li><span class="k">면적</span><span><strong>11평</strong> · 대지지분 <strong>9평</strong></span>
+        <div class="landbox"><span class="land"><span class="land-price">대지지분 평당 약 <strong>1,944만</strong></span><span class="land-tag">구역 내 실거래 평균보다 약 36% 낮음</span></span>
+        <table class="land-table">
+          <thead><tr><th>구역 내 빌라 (거래)</th><th>대지 평당</th><th>우리 집이</th></tr></thead>
+          <tbody><tr><td>리치그린A <small>(26.11)</small></td><td>3,097만</td><td>37% 낮음</td></tr><tr><td>신세계로즈빌 <small>(26.11)</small></td><td>2,834만</td><td>31% 낮음</td></tr><tr><td>삼성빌라 <small>(26.10)</small></td><td>3,221만</td><td>40% 낮음</td></tr><tr class="me"><td>우리 집 (희망가)</td><td>약 1,944만</td><td></td></tr></tbody>
+        </table>
+        <small class="land-note">거래가 ÷ 대지지분 · 2026.10~11 실거래 3건 기준<br>출처: 정비닥터</small></div></li>
       <li><span class="k">구조</span><span>방2 · 거실1 · 화장실1 · 부엌1</span></li>
       <li><span class="k">교통</span><span>오류동역 · 개봉역 <strong>도보 10분</strong> (평지 · 언덕 없음)</span></li>
       <li><span class="k">개발</span><span><strong>오류동역 남측구역</strong> (도심공공복합 · 후보지선정 26.10.01 · 공급계획 <strong>858세대</strong>)<br>공공주택 발표 · <strong>현물보상 승계</strong><br><span class="pill">무주택자 매수 가능</span></span></li>
